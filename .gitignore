@@ -1,0 +1,13 @@
+# Build folders
+dist/
+build/
+
+# PyInstaller
+*.spec
+
+# Cache
+__pycache__/
+*.pyc
+
+# Executables
+*.exe
