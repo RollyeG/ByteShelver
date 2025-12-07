@@ -98,7 +98,17 @@ def move_files(extensions_map: dict, downloads_dir: str | Path = None):
         folder_path.mkdir(parents=True, exist_ok=True)
         for file in files:
             try:
-                shutil.move(str(file), str(folder_path / file.name))
+                dest_path = folder_path / file.name
+
+                if dest_path.exists():
+                    base = dest_path.stem
+                    ext = dest_path.suffix
+                    counter = 1
+                    while dest_path.exists():
+                        dest_path = folder_path / f"{base}_{counter}{ext}"
+                        counter += 1
+                
+                shutil.move(str(file), str(dest_path))
             except Exception as e:
                 print(f"Could not move '{file}': {e}")
     
@@ -118,7 +128,7 @@ def main(downloads_dir: str | Path = None):
 
     global IGNORE_FILES
 
-    print("Welcome to ByteShelver - your simple Downloads folder organizer.")
+    print("Welcome to ByteShelver v1.1.0 - your simple Downloads folder organizer.")
     print("------------------------------------------------------")
     print("ByteShelver will help you keep your Downloads folder tidy by sorting files into categorized folders. Fast and easy!")
     print("------------------------------------------------------")
